@@ -9,6 +9,24 @@ Status key: `[ ]` open · `[~]` specced · `[x]` done (link the spec) · `[-]` k
 
 ## Open
 
+- [x] **chem-hem — does symmetric diagonal-drift Strang splitting around single-mask grouped qDRIFT
+  (`Strang–Tripotent qDRIFT`) eliminate particle-number leakage without postselection and break the
+  λ-wall of `SPEC_qdrift_krylov` G3/G4?** **DONE 2026-12-22.** Partitioning a real Jordan–Wigner
+  Hamiltonian as `H = c_I I + H_diag + Σ_g h_g H_g` by bitflip mask `m_X ≠ 0` (`12` masks on H₂O
+  CAS(4,4), `26` on linear H₄) cuts `(λ_full / λ_rem)²` by **87.08×** on H₂O CAS(4,4)
+  (`11.217 → 1.202 Ha`) and **11.62×** on H₄ (`9.770 → 2.866 Ha`), enforces exact zero
+  `(N_α, N_β)` leakage (`max_leakage ≤ 1.6e-35` vs `15%` plain Pauli qDRIFT) and an unconditional
+  N-electron variational floor on `H + μN̂` (`μ = −2 Ha`) without postselection, reaches chemical
+  accuracy on H₂O CAS(4,4) already at `L = 50` (`0.754 mHa`) and `0.152 mHa` at `L = 400` (**22.3×**
+  lower than plain `qdrift_krylov`'s `3.395 mHa`; **7.32×** lower on H₄, `18.05 → 2.47 mHa`), and
+  obeys the Lean-verified finite-N Peano–Bochner trajectory bounds of
+  `SqDriftFormal.Hybrid.DriftSplit` (`mathgraph-lzhn`, `mathgraph-1l5p`) with zero violations.
+  *Finding (G1 v1→v1.1):* pure `x_mask` grouping merges spectator-Z strings into multi-valued 2×2
+  blocks (`max ‖H_g³−H_g‖_op = 0.384` on CAS(4,4) vs `<1e-16` on CAS(2,2)), which is the exact
+  mechanism restoring Brillouin cancellation `o_g(HF) = F_{ai} = 0`.
+  → [`SPEC_drift_split_qdrift_krylov.md`](SPEC_drift_split_qdrift_krylov.md);
+  `tests/test_drift_split_qdrift_krylov_spec.py` (G1–G5, 6 passed).
+
 - [x] **chem-j71 — does an HF-weighted band-edge gap predict the Krylov depth M the chem-pm3 η-bound
   needs, where the overshoot β − E_d demonstrably does not?** **DONE 2026-10-15.** On a 10-witness
   set (chem-pm3's original 3 + 7 new guard-passing/invalid-floor escapes found by the same R-sweep/
