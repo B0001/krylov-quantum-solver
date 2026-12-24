@@ -27,6 +27,25 @@ Status key: `[ ]` open · `[~]` specced · `[x]` done (link the spec) · `[-]` k
   → [`SPEC_drift_split_qdrift_krylov.md`](SPEC_drift_split_qdrift_krylov.md);
   `tests/test_drift_split_qdrift_krylov_spec.py` (G1–G5, 6 passed).
 
+- [x] **chem-wga — does Strang drift-split single-mask qDRIFT Krylov transfer to an ECP
+  transition-metal active space (frozen vendored NbN `CAS(4,4)` `(2,2)`, `specs/nbn_scf_reference.chk`)
+  and admit out-of-process `certkit` `lambda_min_enclosure` certification on unseen seeds?** **DONE
+  2026-12-23.** On the 8-qubit NbN `CAS(4,4)` `(2,2)` window (`E_FCI = −109.57211174 Ha`, degenerate
+  `S = 1` triplet with `(3,1)`), default `mh.hf_state()` occupies high-lying active orbital `0`
+  (`+1.7 Ha`) and has `< 1e-12` ground-state overlap (`+2.454 Ha` error); starting instead from
+  `sector_lowest_determinant(mh)` (`0b01101100`, `+22.048 mHa`, exact `1/2` overlap with the
+  two-determinant `M_s = 0` open-shell triplet), single-mask partitioning compresses `(λ_full /
+  λ_rem)²` by **11,495.73×** (`7.093994 → 0.066164 Ha`), enforces machine-zero `(N_α, N_β)` leakage
+  without postselection, obeys the Lean `SqDriftFormal.Hybrid.DriftSplit` trajectory bounds at
+  `N ∈ {16, 64}`, and across five preregistered unseen seeds `(20261223..20261227)` (`M = 6, R = 20`)
+  reaches **`0.1194 mHa`** median error at `L = 50` and **`0.0235 mHa`** at `L = 400` (**801.3×**
+  lower than plain `qdrift_krylov`'s `18.8308 mHa`), with **5/5** runs certified `VERIFIED` out of
+  process by `certkit` via the walk-ensemble minimum-Rayleigh pure in-sector witness (NbO excluded:
+  21-electron LANL2DZ parity rules out `(2,2)` in 4 orbitals, and `CAS(3,4)` `(2,1)` either fails
+  ROHF convergence without Newton or starts `0.51 mHa` from FCI with Newton).
+  → [`SPEC_nbn_drift_split_krylov.md`](SPEC_nbn_drift_split_krylov.md);
+  `nbn_drift_split_krylov.py`; `tests/test_nbn_drift_split_krylov_spec.py` (G1–G4, 4 passed).
+
 - [x] **chem-j71 — does an HF-weighted band-edge gap predict the Krylov depth M the chem-pm3 η-bound
   needs, where the overshoot β − E_d demonstrably does not?** **DONE 2026-10-15.** On a 10-witness
   set (chem-pm3's original 3 + 7 new guard-passing/invalid-floor escapes found by the same R-sweep/
